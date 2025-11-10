@@ -1,0 +1,16 @@
+from flask import Flask, render_template, jsonify
+from algorithms.dfs import run_dfs
+app = Flask(__name__)
+
+# when someone goes to the root of our website "/", do something
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+@app.route('/run_dfs')
+def run_dfs_route():
+    steps = run_dfs()
+    return jsonify(steps)
+
+if __name__ == '__main__':
+    app.run(debug=True)
